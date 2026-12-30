@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAR Mobile: оценка телефона на выкуп</title>
+<meta name="claude:search" content="Калькулятор выкупа б/у телефона NAR Mobile в Семее. Выберите модель и состояние, увидите примерную цену и отправите заявку в WhatsApp. Чёрно-жёлтый дизайн.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd100;--k:#000;--bg:#fff;--t:#111;--l:#ddd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--t:#f4f4f4;--l:#383838;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121212;--t:#f4f4f4;--l:#383838;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 "Golos Text",sans-serif}
+header{background:var(--k);color:var(--y);padding:28px 20px 44px;clip-path:polygon(0 0,100% 0,100% 78%,88% 90%,76% 82%,63% 96%,50% 84%,37% 100%,24% 86%,12% 94%,0 82%)}
+header div,main{max-width:480px;margin:auto}
+h1{font:700 28px/1.2 Unbounded,sans-serif;margin:0 0 6px}
+main{padding:8px 20px 32px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+select{width:100%;padding:13px;font:inherit;background:var(--bg);color:var(--t);border:2px solid var(--l);border-radius:6px}
+.c{display:flex;gap:10px;align-items:center;font-weight:400;margin:10px 0}
+input{width:20px;height:20px;accent-color:var(--y)}
+#res{background:var(--y);color:#000;padding:18px;margin-top:24px}
+#p{font:700 26px Unbounded,sans-serif;display:block;margin:4px 0}
+a{display:block;text-align:center;background:#000;color:var(--y);padding:15px;margin-top:12px;border-radius:6px;font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style></head><body>
+<header><div><h1>Сколько стоит ваш телефон?</h1>NAR Mobile, выкуп iPhone в Семее</div></header>
+<main>
+<label for="m">Модель iPhone</label><select id="m"></select>
+<label for="g">Память</label><select id="g"></select>
+<label for="s">Экран</label><select id="s"><option value="1">Без царапин</option><option value="0.9">Мелкие царапины</option><option value="0.65">Разбит или есть пятна</option></select>
+<label for="b">Корпус</label><select id="b"><option value="1">Как новый</option><option value="0.92">Потёртости</option><option value="0.8">Вмятины или трещины</option></select>
+<label>Что не так</label>
+<label class="c"><input type="checkbox" value="0.9">Слабый аккумулятор</label>
+<label class="c"><input type="checkbox" value="0.85">Не работает камера, динамик или разъём</label>
+<label class="c"><input type="checkbox" value="0.8">Не работает Face ID или отпечаток</label>
+<label class="c"><input type="checkbox" value="0.95">Нет коробки</label>
+<div id="res" aria-live="polite">Примерная цена выкупа<span id="p"></span>Точную цену назовём после осмотра.
+<a id="w" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a></div>
+</main>
+<script>
+// Цена выкупа за базовую память, тенге (предварительная); 0 = по запросу
+const P={"iPhone 7":10000,"iPhone 8":14000,"iPhone SE (2020)":24000,"iPhone SE (2022)":44000,"iPhone X":20000,"iPhone XR":28000,"iPhone XS":26000,"iPhone XS Max":32000,"iPhone 11":40000,"iPhone 11 Pro":48000,"iPhone 11 Pro Max":56000,"iPhone 12 mini":40000,"iPhone 12":52000,"iPhone 12 Pro":68000,"iPhone 12 Pro Max":84000,"iPhone 13 mini":60000,"iPhone 13":72000,"iPhone 13 Pro":104000,"iPhone 13 Pro Max":116000,"iPhone 14":88000,"iPhone 14 Plus":100000,"iPhone 14 Pro":128000,"iPhone 14 Pro Max":148000,"iPhone 15":104000,"iPhone 15 Plus":120000,"iPhone 15 Pro":160000,"iPhone 15 Pro Max":192000,"iPhone 16e":128000,"iPhone 16":160000,"iPhone 16 Plus":176000,"iPhone 16 Pro":184000,"iPhone 16 Pro Max":232000,"iPhone 17":208000,"iPhone Air":200000,"iPhone 17 Pro":272000,"iPhone 17 Pro Max":320000,"iPhone 18 Pro":0,"iPhone 18 Pro Max":0};
+const $=i=>document.getElementById(i),m=$("m");
+for(const k in P)m.add(new Option(k));
+m.value="iPhone 13";
+function mem(){
+const n=m.value.slice(7);
+let a="128,256,512";
+if(n==="7")a="32,128,256";
+else if(/^(8|SE|XR|11$|12 mini|12$)/.test(n))a="64,128,256";
+else if(n==="X")a="64,256";
+else if(/^(XS|11 Pro)/.test(n))a="64,256,512";
+else if(/^(13 Pro|14 Pro|15 Pro$|16 Pro$)/.test(n))a="128,256,512,1024";
+else if(/^(15 Pro Max|16 Pro Max|Air|17 Pro$)/.test(n))a="256,512,1024";
+else if(n==="17")a="256,512";
+else if(/^(17 Pro Max|18)/.test(n))a="256,512,1024,2048";
+$("g").replaceChildren(...a.split(",").map((x,i)=>new Option(x<1024?x+" ГБ":x/1024+" ТБ",1+i*0.08)));
+}
+m.addEventListener("change",mem);mem();
+function calc(){
+let v=P[m.value]*$("g").value*$("s").value*$("b").value,f=[];
+document.querySelectorAll("input:checked").forEach(c=>{v*=c.value;f.push(c.parentNode.textContent)});
+v=Math.round(v/1000)*1000;
+const price=v?v.toLocaleString("ru-RU")+" ₸":"По запросу";
+$("p").textContent=price;
+const txt=`Здравствуйте! Хочу продать телефон.\nМодель: ${m.value}\nПамять: ${$("g").selectedOptions[0].text}\nЭкран: ${$("s").selectedOptions[0].text}\nКорпус: ${$("b").selectedOptions[0].text}\nДругое: ${f.join(", ")||"всё в порядке"}\nОценка на сайте: ${price}`;
+$("w").href="https://wa.me/77079167610?text="+encodeURIComponent(txt);
+}
+document.addEventListener("change",calc);calc();
+</script></body></html>
